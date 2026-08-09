@@ -425,6 +425,21 @@ form button {
   margin: 0;
 }
 
+.action-icon {
+  height: 20px;
+  width: 20px;
+  cursor: pointer;
+}
+
+.action-icon-container {
+  display: flex;
+  gap: 30px;
+}
+
+.no-right-pad {
+  padding-right: 0;
+  width: fit-content;
+}
 .hidden {
   display: none;
 }
