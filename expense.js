@@ -62,6 +62,16 @@ element.addExpenseButton.addEventListener("click", function (e) {
   document.body.classList.add("no-scroll");
 });
 
+//Generate Random Number
+const generateUniqueNumber = function (expenses) {
+  let generatedNumber;
+  do {
+    generatedNumber = Math.floor(Math.random() * 100000 + 1);
+  } while (expenses.some((expense) => expense.id === generatedNumber));
+
+  return generatedNumber;
+};
+
 //Make overlay and modal hidden
 const hideModal = function () {
   element.overlay.classList.add("hidden");
@@ -93,8 +103,16 @@ const msgGreen = function (el) {
   el.classList.add("positive");
 };
 
-const addExpense = function (iconIndex, amount, category, description, date) {
+const addExpense = function (
+  id,
+  iconIndex,
+  amount,
+  category,
+  description,
+  date,
+) {
   expenses.push({
+    id: id,
     icon: iconIndex,
     amount: amount,
     category: category,
@@ -188,11 +206,13 @@ const renderStatus = function (msg, color) {
 
 const addExpenseSuccessful = function () {
   addExpense(
+    generateUniqueNumber(expenses),
     exValue.iconIndex,
     exValue.amount,
     exValue.category,
     exValue.description,
     exValue.date,
+    exValue.id,
   );
 
   renderExpense();
