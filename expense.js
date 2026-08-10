@@ -2,32 +2,13 @@
 import { expenseIcons } from "./icon.js";
 import { renderChart, renderChart2 } from "./chart.js";
 
-const renderCalendar = function () {
-  const calendarEl = document.getElementById("calendar");
-
-  if (!calendarEl) return;
-  const calendar = new FullCalendar.Calendar(calendarEl, {
-    initialView: "dayGridMonth",
-    //   height: "100%",
-    headerToolbar: {
-      left: "title",
-      center: "prev,next,",
-      right: "today",
-    },
-
-    contentHeight: "auto",
-    //   fixedWeekCount: false,
-  });
-
-  calendar.render();
-};
-renderCalendar();
-
 //get element
 const getEl = function (classIdElement) {
   return document.querySelector(classIdElement);
 };
 
+/////////////////////////////////////////////////////////////////////////////////////////
+//Elements
 const element = {
   expenseAmount: getEl(".total-figure"),
   addExpenseButton: getEl("#addExpense"),
@@ -50,6 +31,16 @@ const element = {
   budgetAfter: getEl(".budget-after"),
 };
 
+const global = {
+  locale: "en-PH",
+};
+
+class Expense {
+  constructor() {
+    this.expense = JSON.parse(localStorage.getItem("expenses")) || [];
+  }
+}
+
 const expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
 const exValue = {};
@@ -61,6 +52,46 @@ element.addExpenseButton.addEventListener("click", function (e) {
   element.modalExpense.classList.remove("hidden");
   document.body.classList.add("no-scroll");
 });
+
+///////////////////////////////////////////////////////////////////////
+//FUNCTIONS
+
+//formatDate
+const formatDate = function (date) {
+  if (typeof date !== "number") {
+    date = new Date(date);
+  }
+
+  return Intl.DateTimeFormat(global.locale, {
+    month: "short",
+    year: "numeric",
+    day: "2-digit",
+  }).format(date);
+};
+
+//format Amount
+const formatAmount = function (amount, withSign = false) {
+  if (!amount === "number") {
+    amount = +amount;
+  }
+
+  const amountAbs = Math.abs(amount);
+
+  let formattedAmount;
+
+  if (withSign === true) {
+    formattedAmount = Intl.NumberFormat(global.locale, {
+      style: "currency",
+      currency: "PHP",
+    }).format(amountAbs);
+  }
+
+  if (withSign === false) {
+    formattedAmount = Intl.NumberFormat(global.locale).format(amountAbs);
+  }
+
+  return formattedAmount;
+};
 
 //Generate Random Number
 const generateUniqueNumber = function (expenses) {
@@ -143,10 +174,10 @@ const savingsRate = function () {
 
 //UPDATE DASHBOARD
 const updateDashboard = function () {
-  element.expenseAmount.textContent = `₱${totalExpense().toFixed(2)}`;
-  element.budgetLeft.textContent = `₱${budgetLeft().toFixed(2)}`;
+  element.expenseAmount.textContent = formatAmount(totalExpense(), true);
+  element.budgetLeft.textContent = formatAmount(budgetLeft(), true);
   element.saving.textContent = `${savingsRate()}%`;
-  element.income.textContent = `₱${totalIncome.toFixed(2)}`;
+  element.income.textContent = formatAmount(totalIncome, true);
 
   if (budgetLeft() < 0) {
     element.budgetLeft.classList.add("negative");
@@ -171,7 +202,7 @@ const renderExpense = function () {
                   </td>
                   <td>${expense.description}</td>
                   <td>${expense.date}</td>
-                  <td>${Math.abs(expense.amount)}</td>
+                  <td class="negative">${formatAmount(expense.amount)}</td>
                   <td class="action-icon-container no-right-pad">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="action-icon">
                     <path fill-rule="evenodd" d="M11.013 2.513a1.75 1.75 0 0 1 2.475 2.474L6.226 12.25a2.751 2.751 0 0 1-.892.596l-2.047.848a.75.75 0 0 1-.98-.98l.848-2.047a2.75 2.75 0 0 1 .596-.892l7.262-7.261Z" clip-rule="evenodd" />

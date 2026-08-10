@@ -2,6 +2,17 @@
 let expenseChartRight;
 let expenseChartLeft;
 
+const formatDate = function (date) {
+  if (typeof date !== "number") {
+    date = new Date(date);
+  }
+  const locale = navigator.language;
+  return Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "2-digit",
+  }).format(date);
+};
+
 export const renderChart = function (expenses) {
   const chart = document.querySelector("#expenseChartRight");
   if (expenses.length === 0) {
@@ -32,9 +43,6 @@ export const renderChart = function (expenses) {
 
   const allValues = Object.values(total);
   const allLabels = Object.keys(total);
-
-  console.log(allValues);
-  console.log(allLabels);
 
   if (!expenseChartRight) {
     expenseChartRight = new Chart(chart, {
@@ -79,11 +87,17 @@ export const renderChart2 = function (expenses) {
     acc[expense.date] += Math.abs(expense.amount);
     return acc;
   }, {});
+  const sortedDate = Object.keys(buyDates).sort(
+    (a, b) => new Date(a) - new Date(b),
+  );
 
-  const dateList = Object.keys(buyDates);
-  const amountList = Object.values(buyDates);
+  console.log(sortedDate);
+
+  const dateList = sortedDate.map((date) => formatDate(date));
+  const amountList = sortedDate.map((date) => buyDates[date]);
 
   console.log(buyDates);
+  console.log(amountList);
 
   const canvasLeft = document.querySelector("#expenseChartLeft");
   if (!expenseChartLeft) {
