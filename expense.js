@@ -71,7 +71,7 @@ const formatDate = function (date) {
 
 //format Amount
 const formatAmount = function (amount, withSign = false) {
-  if (!amount === "number") {
+  if (typeof amount !== "number") {
     amount = +amount;
   }
 
@@ -243,7 +243,6 @@ const addExpenseSuccessful = function () {
     exValue.category,
     exValue.description,
     exValue.date,
-    exValue.id,
   );
 
   renderExpense();
