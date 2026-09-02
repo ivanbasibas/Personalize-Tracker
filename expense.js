@@ -35,12 +35,6 @@ const global = {
   locale: "en-PH",
 };
 
-class Expense {
-  constructor() {
-    this.expense = JSON.parse(localStorage.getItem("expenses")) || [];
-  }
-}
-
 const expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
 const exValue = {};
