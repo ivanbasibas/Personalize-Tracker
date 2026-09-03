@@ -1,9 +1,8 @@
-class Expense {
+export class Expense {
   #amount;
 
-  constructor(icon, amount, category, description, date) {
+  constructor(amount, category, description, date) {
     this.id = crypto.randomUUID();
-    this.icon = icon;
     this.#amount = amount;
     this.category = category;
     this.description = description;
@@ -19,14 +18,16 @@ class Expense {
   }
 }
 
-export class ExpenseManager {
+class ExpenseManager {
   #expenseList = [];
 
-  addExpense(expenseList) {
-    this.#expenseList.push(expenseList);
+  addExpense(expense) {
+    this.#expenseList.push(expense);
   }
 
-  getExpenseList() {
+  get expenseList() {
     return this.#expenseList;
   }
 }
+
+export const expenses = new ExpenseManager();
