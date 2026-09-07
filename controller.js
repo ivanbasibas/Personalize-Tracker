@@ -1,4 +1,4 @@
-import { expenses, Expense } from "./model.js";
+import { expenses } from "./model.js";
 import { view } from "./view.js";
 import { element } from "./element.js";
 
@@ -22,14 +22,42 @@ element.form.addEventListener("click", function (e) {
 element.form.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  expenses.addExpense(
-    new Expense(
-      this.amount.value,
-      this.category.value,
-      this.description.value,
-      this.date.value,
-    ),
-  );
+  const amount = +this.amount.value;
+  const category = this.category.value;
+  const description = this.description.value;
+  const date = this.date.value;
 
-  console.log(expenses.expenseList);
+  const result = expenses.addExpense(amount, category, description, date);
+
+  console.log(result);
+
+  if (!result.success) {
+    view.renderModalMsg(
+      element.statusMsgContainer,
+      element.statusMsg,
+      result.msg,
+      "negative",
+    );
+    return;
+  }
+
+  if (result.success) {
+    view.renderModalMsg(
+      element.statusMsgContainer,
+      element.statusMsg,
+      result.msg,
+      "positive",
+    );
+  }
+
+  view.renderValue(element.income, expenses.income);
+  view.renderValue(element.expenseAmount, expenses.totalExpense());
+  view.renderValue(element.budgetLeft, expenses.budgetLeft());
+  view.renderValue(element.saving, expenses.savingsRate(), false);
+
+  const list = expenses.expenseList;
+  console.log(expenses.totalExpense());
+  console.log(list);
+
+  view.hideModal(element.overlay, element.modalExpense);
 });
