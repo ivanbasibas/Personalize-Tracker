@@ -1,6 +1,7 @@
 import { expenses } from "./model.js";
 import { view } from "./view.js";
 import { element } from "./element.js";
+import { expenseIcons } from "./icon.js";
 
 element.addExpenseButton.addEventListener("click", function () {
   view.renderModal(element.overlay, element.modalExpense);
@@ -55,9 +56,29 @@ element.form.addEventListener("submit", function (e) {
   view.renderValue(element.budgetLeft, expenses.budgetLeft());
   view.renderValue(element.saving, expenses.savingsRate(), false);
 
+  view.renderExpenses(expenses.expenseList, element.tableBody, expenseIcons);
+
   const list = expenses.expenseList;
   console.log(expenses.totalExpense());
   console.log(list);
 
   view.hideModal(element.overlay, element.modalExpense);
+});
+
+//For Action Button (EDIT/DELETE)
+element.tableBody.addEventListener("click", function (e) {
+  const clickedIcon = e.target.closest(".action-icon");
+
+  if (!clickedIcon) return;
+
+  const id = clickedIcon.dataset.expense;
+  const action = clickedIcon.dataset.action;
+
+  if (action === "delete") {
+    const result = expenses.deleteExpense(id);
+
+    if (result.success) {
+      console.log(result);
+    }
+  }
 });

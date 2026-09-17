@@ -16,6 +16,18 @@ class Expense {
     return this.#amount;
   }
 
+  get category() {
+    return this.#category;
+  }
+
+  get description() {
+    return this.#description;
+  }
+
+  get date() {
+    return this.#date;
+  }
+
   set amount(amount) {
     if (typeof amount !== "number" || Number.isNaN(amount)) {
       throw new Error("Amount must be number");
@@ -45,6 +57,8 @@ class Expense {
 
   set date(date) {
     if (!date) throw new Error("Date should have a value");
+
+    this.#date = date;
   }
 }
 
@@ -54,20 +68,6 @@ class ExpenseManager {
 
   addExpense(amount, category, description, date) {
     console.log(amount, category, description, date);
-
-    if (!description) {
-      return {
-        msg: "Description should have a value",
-        success: false,
-      };
-    }
-
-    if (!date) {
-      return {
-        msg: "Date should have a value",
-        success: false,
-      };
-    }
 
     try {
       this.#expenseList.push(new Expense(amount, category, description, date));
@@ -85,7 +85,16 @@ class ExpenseManager {
   }
 
   get expenseList() {
-    return structuredClone(this.#expenseList);
+    return this.#expenseList.reduce((acc, el) => {
+      acc.push({
+        id: el.id,
+        amount: el.amount,
+        category: el.category,
+        description: el.description,
+        date: el.date,
+      });
+      return acc;
+    }, []);
   }
 
   totalExpense() {
@@ -102,6 +111,23 @@ class ExpenseManager {
 
   savingsRate() {
     return Math.floor((this.budgetLeft() / this.income) * 100);
+  }
+
+  deleteExpense(id) {
+    const indexId = this.#expenseList.findIndex((el) => el.id === id);
+
+    if (indexId === -1)
+      return {
+        success: false,
+        msg: "Invalid Expense",
+      };
+
+    this.#expenseList.splice(indexId, 1);
+
+    return {
+      success: true,
+      msg: "Expense is deleted",
+    };
   }
 }
 

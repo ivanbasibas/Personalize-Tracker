@@ -25,4 +25,5 @@ export const element = {
   remainingBudget: getEl(".remaining-budget"),
   curExpenseAmount: getEl(".expense-amount"),
   budgetAfter: getEl(".budget-after"),
+  actionContainer: getEl(".action-icon-container"),
 };
