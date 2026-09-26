@@ -440,6 +440,15 @@ form button {
   padding-right: 0;
   width: fit-content;
 }
+
+.status-msg-container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
 .hidden {
   display: none;
 }

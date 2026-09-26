@@ -129,6 +129,44 @@ class ExpenseManager {
       msg: "Expense is deleted",
     };
   }
+
+  selectedExpense(id) {
+    return this.#expenseList.find((expense) => expense.id === id);
+  }
+
+  updateExpense(id, amount, category, description, date) {
+    const targetExpense = this.selectedExpense(id);
+
+    if (!targetExpense) {
+      return {
+        success: false,
+        msg: "No Expense found",
+      };
+    }
+
+    try {
+      new Expense(amount, category, description, date);
+    } catch (err) {
+      return {
+        success: false,
+        msg: err.message,
+      };
+    }
+
+    targetExpense.amount = amount;
+    targetExpense.category = category;
+    targetExpense.date = date;
+    targetExpense.description = description;
+
+    return {
+      success: true,
+      msg: "Expense was succesfully updated",
+    };
+  }
 }
 
 export const expenses = new ExpenseManager();
+
+export class Status {
+  mode = "add";
+}

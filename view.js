@@ -1,3 +1,5 @@
+import { element } from "./element.js";
+
 export const view = {
   renderModal: function (overlayElement, modalElement) {
     overlayElement.classList.remove("hidden");
@@ -56,5 +58,16 @@ export const view = {
                     </tr>`;
       parentEl.insertAdjacentHTML("beforeend", html);
     });
+  },
+
+  renderEditModal: function (overlayElement, modalElement, selectedExpense) {
+    element.formButton.textContent = "Edit";
+    element.formButton.classList.remove("icon-positive");
+    element.formButton.classList.add("icon-neutral");
+    element.form.amount.value = selectedExpense.amount;
+    element.form.category.value = selectedExpense.category;
+    element.form.description.value = selectedExpense.description;
+    element.form.date.value = selectedExpense.date;
+    this.renderModal(overlayElement, modalElement);
   },
 };
